@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBTK NI LIBO - Shopping Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Variables & Reset (Same as product.html) --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --accent-hover: #219150;
+            --bg-gradient-start: #ffffff;
+            --bg-gradient-end: #dcdcdc; 
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --danger-color: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* --- Header Design --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navigation Design --- */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .cart-link {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* --- Main Content --- */
+        main {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            flex: 1;
+        }
+
+        h1.page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        h1.page-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Cart Table Styling --- */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; /* Standard collapse for cart */
+            margin-bottom: 2rem;
+            min-width: 600px;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Rounded corners for header */
+        th:first-child { border-top-left-radius: 10px; }
+        th:last-child { border-top-right-radius: 10px; }
+
+        td {
+            padding: 1rem;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Product Image */
+        td img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-info {
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .price {
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* --- Cart Summary Section --- */
+        .cart-summary {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            border-top: 2px solid #eee;
+            padding-top: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            width: 300px;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .total-row {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+            text-transform: uppercase;
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- Buttons --- */
+        .remove-btn {
+            background-color: transparent;
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        /* --- Empty State --- */
+        .empty-cart-message {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .empty-cart-message h2 {
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        .continue-shopping-btn {
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .continue-shopping-btn:hover {
+            background-color: #34495e;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        footer a {
+            color: #4cd137;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 768px) {
+            .summary-row, .checkout-btn { width: 100%; }
+            nav ul { gap: 0.5rem; }
+            main { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DBTK NI LIBO</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="history.html">CATEGORIES</a></li>
+                <li><a href="product.html">PRODUCTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="aboutus.html">ABOUT US</a></li>
+                <li><a href="cart.html" class="cart-link">CART</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <main>
+            <h1 class="page-title">SHOPPING CART</h1>
+            
+            <div id="cart-content">
+                <!-- Cart items will be loaded here by JavaScript -->
+            </div>
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Our Store. All rights reserved. | <a href="#">Message Me DBTK.LIBO@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Load cart from local storage
+        let cart = JSON.parse(localStorage.getItem('dbtk_cart')) || [];
+
+        const cartContent = document.getElementById('cart-content');
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart-message">
+                        <h2>Your cart is currently empty.</h2>
+                        <p>Looks like you haven't added any products yet.</p>
+                        <a href="product.html" class="continue-shopping-btn">Go Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            let tableHTML = `
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            cart.forEach(item => {
+                total += item.price;
+                
+                tableHTML += `
+                    <tr>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:15px; justify-content:center;">
+                                <img src="${item.image}" alt="${item.name}">
+                                <div class="product-info">${item.name}</div>
+                            </div>
+                        </td>
+                        <td class="price">₱${item.price.toFixed(2)}</td>
+                        <td>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row total-row">
+                        <span>Total:</span>
+                        <span>₱${total.toFixed(2)}</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+                </div>
+            `;
+
+            cartContent.innerHTML = tableHTML;
+        }
+
+        function removeFromCart(id) {
+            // Filter out the item with the specific ID
+            cart = cart.filter(item => item.id !== id);
+            // Update local storage
+            localStorage.setItem('dbtk_cart', JSON.stringify(cart));
+            // Re-render the cart
+            renderCart();
+            // Update cart badge count in the header (if you want to sync it back to product.html logic)
+            window.parent.postMessage("updateCartCount", "*"); 
+        }
+
+        function checkout() {
+            if(cart.length > 0) {
+                alert("Thank you for your purchase! Proceeding to checkout...");
+                // Here you would typically clear the cart after successful checkout
+                // cart = [];
+                // localStorage.setItem('dbtk_cart', JSON.stringify(cart));
+                // renderCart();
+            } else {
+                alert("");
+            }
+        }
+
+        // Initial render
+        renderCart();
+
+         function checkout() {
+            if(cart.length > 0) {
+                // Clear the cart
+                cart = [];
+                localStorage.setItem('dbtk_cart', JSON.stringify(cart));
+                
+                // Redirect to thank you page
+                window.location.href = 'thankyou.html';
+            } else {
+                alert("Your cart is empty!");
+            }
+        }
+        // Function to place order
+function placeOrder() {
+    if (cart.length === 0) {
+        showToast('Your cart is empty!');
+        return;
+    }
+    
+    const order = {
+        id: Date.now().toString().slice(-6), // Generate order ID
+        date: new Date().toISOString(),
+        items: [...cart],
+        total: cart.reduce((sum, item) => sum + item.price, 0),
+        status: 'Processing'
+    };
+    
+    // Save order
+    orders.push(order);
+    localStorage.setItem('dbtk_orders', JSON.stringify(orders));
+    
+    // Clear cart
+    cart = [];
+    localStorage.setItem('dbtk_cart', JSON.stringify(cart));
+    updateCartCount();
+    
+    showToast('Order placed successfully!');
+    
+    // Redirect to order history
+    setTimeout(() => {
+        window.location.href = 'order-history.html';
+    }, 1500);
+}
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - DBTK NI LIBO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --accent-hover: #219150;
+            --bg-gradient-start: #f8f9fa;
+            --bg-gradient-end: #e9ecef;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navigation --- */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 400;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Cart Badge Style */
+        .cart-link {
+            position: relative;
+        }
+        .cart-count {
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            display: none; /* Hidden if empty */
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+
+        /* --- Page Title --- */
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .page-title h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* --- Categories Grid --- */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        /* --- Category Card --- */
+        .category-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(44, 62, 80, 0.8), transparent);
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .category-card:hover .image-overlay {
+            opacity: 0.8;
+        }
+
+        .category-info {
+            padding: 1.5rem;
+            text-align: center;
+            z-index: 2;
+            margin-top: -60px; /* Pull text up over image */
+            position: relative;
+        }
+
+        .category-info h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-info p {
+            color: #f0f0f0;
+            font-size: 0.9rem;
+        }
+
+        .category-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.6rem 1.5rem;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .category-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            border-radius: 25px 25px 0 0;
+        }
+
+        footer a {
+            color: #4cd137;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #7bed9f;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .category-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DBTK NI LIBO</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="history.html" class="active">CATEGORIES</a></li>
+                <li><a href="product.html">PRODUCTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="aboutus.html">ABOUT US</a></li>
+                <li><a href="cart.html" class="cart-link">CART <span id="cart-count" class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <main>
+            <div class="page-title">
+                <h2>Shop by Category</h2>
+                <p>Browse our wide selection of unique designs</p>
+            </div>
+
+            <div class="categories-grid">
+                <!-- Category 1 -->
+                <div class="category-card" onclick="window.location.href='product.html?category=full'">
+                    <img src="waw.webp" alt="Full Design Category" class="category-image">
+                    <div class="image-overlay"></div>
+                    <div class="category-info">
+                        <h3>T-Shirt</h3>
+                        <p></p>
+                        <span class="category-btn">View Items</span>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="category-card" onclick="window.location.href='product.html?category=libutad'">
+                    <img src="bag3.webp" alt="Libutad Design Category" class="category-image">
+                    <div class="image-overlay"></div>
+                    <div class="category-info">
+                        <h3>Bags</h3>
+                        <p></p>
+                        <span class="category-btn">View Items</span>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="category-card" onclick="window.location.href='product.html?category=nyayta'">
+                    <img src="sad.webp" alt="Nyayta Design Category" class="category-image">
+                    <div class="image-overlay"></div>
+                    <div class="category-info">
+                        <h3>Hoddies</h3>
+                        <p></p>
+                        <span class="category-btn">View Items</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 DBTK NI LIBO. All rights reserved. | <a href="#">DBTK.LIBO@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Initialize cart from local storage or empty array
+        let cart = JSON.parse(localStorage.getItem('dbtk_cart')) || [];
+
+        // Function to update cart count badge
+        function updateCartCount() {
+            const countElement = document.getElementById('cart-count');
+            if (cart.length > 0) {
+                countElement.style.display = 'inline-block';
+                countElement.innerText = cart.length;
+            } else {
+                countElement.style.display = 'none';
+            }
+        }
+
+        // Run updateCartCount when page loads
+        updateCartCount();
+    </script>
+</body>
+</html>

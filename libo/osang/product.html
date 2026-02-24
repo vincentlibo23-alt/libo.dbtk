@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBTK NI LIBO - Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --accent-hover: #219150;
+            --bg-gradient-start: #ffffff;
+            --bg-gradient-end: #dcdcdc; 
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* --- Header Design --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navigation Design --- */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Cart Badge Style */
+        .cart-link {
+            position: relative;
+        }
+        .cart-count {
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            display: none;
+        }
+
+        /* --- Main Content Card --- */
+        main {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            flex: 1;
+        }
+
+        h1.page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        h1.page-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Slideshow Styles --- */
+        .slideshow-container {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .mySlides {
+            display: none;
+            animation: fade 1.5s;
+        }
+
+        .mySlides img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 450px;
+            object-fit: cover;
+        }
+
+        /* --- Navigation Arrows --- */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.4);
+            border: none;
+            z-index: 10;
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev {
+            left: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        /* --- Dots Navigation --- */
+        .dot-container {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 10px 0;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 14px;
+            width: 14px;
+            margin: 0 6px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease, transform 0.3s ease;
+        }
+
+        .active, .dot:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        /* --- Fading Animation --- */
+        @keyframes fade {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }
+
+        /* --- Product Table Design --- */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 15px;
+            min-width: 600px;
+        }
+
+        thead tr {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        th:first-child { border-top-left-radius: 10px; }
+        th:last-child { border-top-right-radius: 10px; }
+        th:first-child { border-bottom-left-radius: 10px; }
+        th:last-child { border-bottom-right-radius: 10px; }
+
+        tbody tr {
+            background-color: #f8f9fa;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        tbody td {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        tbody td:first-child { border-left: 1px solid #eee; border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+        tbody td:last-child { border-right: 1px solid #eee; border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+
+        tbody tr:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        td {
+            padding: 1.2rem;
+            text-align: center;
+            vertical-align: middle;
+            color: #555;
+        }
+
+        /* --- Product Image Styling --- */
+        td img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        td img:hover {
+            transform: scale(1.15);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .description {
+            font-size: 0.85rem;
+            color: #777;
+            display: block;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        /* --- Button Styling --- */
+        .buy-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            cursor: pointer;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(39, 174, 96, 0.2);
+        }
+
+        .buy-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.3);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        footer a {
+            color: #4cd137;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover {
+            color: #7bed9f;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            nav ul { gap: 0.5rem; }
+            nav a { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+            main { padding: 1rem; }
+            td { padding: 0.8rem; }
+            td img { width: 60px; height: 60px; }
+            .product-name { font-size: 1rem; }
+            .prev, .next { font-size: 16px; padding: 12px; }
+            .dot { height: 10px; width: 10px; margin: 0 4px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DBTK NI LIBO</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="history.html">CATEGORIES</a></li>
+                <li><a href="product.html">PRODUCTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="aboutus.html">ABOUT US</a></li>
+                <li><a href="cart.html" class="cart-link">CART <span id="cart-count" class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <main>
+           <section>
+            <div class="slideshow-container">
+                <div class="mySlides fade">
+                    <img src="./imgs/maxresdefault.jpg" alt="Store banner image showcasing our products">
+                </div>
+                <div class="mySlides fade">
+                    <img src="osang.webp" alt="Product showcase">
+                </div>
+                <div class="mySlides fade">
+                    <img src="thir.jpg" alt="Third slide">
+                </div>
+                
+                <!-- Navigation Arrows -->
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            
+            <div class="dot-container">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+           </section>
+
+            <h1 class="page-title">ALL PRODUCTS</h1>
+            
+            <section>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><img src="waw.webp" alt="Product 1"></td>
+                                <td><span class="product-name">full Design</span></td>
+                                <td><span class="description">matibe yayni, 5years bayu me agawang basan.</span></td>
+                                <td><span class="price">₱850</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full Design', 850, 'waw.webp')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="wew.jpg" alt="Product 2"></td>
+                                <td><span class="product-name">libutad ya design</span></td>
+                                <td><span class="description">Innovative gadget that makes life easier.</span></td>
+                                <td><span class="price">₱770</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('libutad ya design', 770, 'wew.jpg')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="aw.webp" alt="Product 3"></td>
+                                <td><span class="product-name">full design nyayta</span></td>
+                                <td><span class="description">patse sinulud meyni wamala ka.</span></td>
+                                <td><span class="price">₱850</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full design nyayta', 850, 'aw.webp')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="we.webp" alt="Product 4"></td>
+                                <td><span class="product-name">libutad ya ulit design</span></td>
+                                <td><span class="description">pwedi yay ni kareng mapayamdam a tropa 1month.</span></td>
+                                <td><span class="price">₱750</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('libutad ya ulit design', 750, 'we.webp')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="wee.webp" alt="Product 5"></td>
+                                <td><span class="product-name">simple design dbtk</span></td>
+                                <td><span class="description">malwat ya mamuti ini gang babad me zonrox.</span></td>
+                                <td><span class="price">₱680</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('simple design dbtk', 680, 'wee.webp')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="bag1.jpg" alt="Product 6"></td>
+                                <td><span class="product-name">Versatile Design</span></td>
+                                <td><span class="description">Versatile product for various needs.</span></td>
+                                <td><span class="price">₱850</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('Versatile Design', 850, 'sw.webp')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="bag2.jpg" alt="Product 7"></td>
+                                <td><span class="product-name">Premium Choice</span></td>
+                                <td><span class="description">High quality premium item.</span></td>
+                                <td><span class="price">₱950</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('Premium Choice', 950, 'ma.webp')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="bag3.webp" alt="Product 8"></td>
+                                <td><span class="product-name">Classic Style</span></td>
+                                <td><span class="description">Timeless design.</span></td>
+                                <td><span class="price">₱750</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('Classic Style', 750, 'mari.webp')">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="bag4.jpg" alt="Product 9"></td>
+                                <td><span class="product-name">Modern Look</span></td>
+                                <td><span class="description">Sleek and modern.</span></td>
+                                <td><span class="price">₱680</span></td>
+                                 <td><button class="buy-btn" onclick="addToCart('Special Edition', 24.99, 'awdddd.webp')">Add to cart</button></td>
+                            </tr>
+                            
+                            <tr>
+                                <td><img src="bag5.webp" alt="Product 10"></td>
+                                <td><span class="product-name">Special Edition</span></td>
+                                <td><span class="description">Limited edition item.</span></td>
+                                <td><span class="price">$24.99</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full Design', 850, 'waw.webp', this)">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="sad.webp" alt="Product 10"></td>
+                                <td><span class="product-name">Special Edition</span></td>
+                                <td><span class="description">Limited edition item.</span></td>
+                                <td><span class="price">$24.99</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full Design', 850, 'waw.webp', this)">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="happy.webp" alt="Product 10"></td>
+                                <td><span class="product-name">Special Edition</span></td>
+                                <td><span class="description">Limited edition item.</span></td>
+                                <td><span class="price">$24.99</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full Design', 850, 'waw.webp', this)">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="hoddie3.webp" alt="Product 10"></td>
+                                <td><span class="product-name">Special Edition</span></td>
+                                <td><span class="description">Limited edition item.</span></td>
+                                <td><span class="price">$24.99</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full Design', 850, 'waw.webp', this)">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="hoddie4webp.webp" alt="Product 10"></td>
+                                <td><span class="product-name">Special Edition</span></td>
+                                <td><span class="description">Limited edition item.</span></td>
+                                <td><span class="price">$24.99</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full Design', 850, 'waw.webp', this)">Add to cart</button></td>
+                            </tr>
+                            <tr>
+                                <td><img src="hoddie5.webp" alt="Product 10"></td>
+                                <td><span class="product-name">Special Edition</span></td>
+                                <td><span class="description">Limited edition item.</span></td>
+                                <td><span class="price">$24.99</span></td>
+                                <td><button class="buy-btn" onclick="addToCart('full Design', 850, 'waw.webp', this)">Add to cart</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Our Store. All rights reserved. | <a href="#">Message Me DBTK.LIBO@gmail.com</a></p>
+    </footer>
+
+  <script>
+    // Initialize cart from local storage or empty array
+    let cart = JSON.parse(localStorage.getItem('dbtk_cart')) || [];
+
+    // Function to update cart count badge
+    function updateCartCount() {
+        const countElement = document.getElementById('cart-count');
+        if (cart.length > 0) {
+            countElement.style.display = 'inline-block';
+            countElement.innerText = cart.length;
+        } else {
+            countElement.style.display = 'none';
+        }
+    }
+
+    // Function to add item to cart
+    function addToCart(name, price, image, buttonElement) {
+        const product = {
+            id: Date.now(), // Unique ID based on timestamp
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        };
+        
+        cart.push(product);
+        localStorage.setItem('dbtk_cart', JSON.stringify(cart));
+        
+        updateCartCount();
+        
+        // Add visual effects
+        showToast(name);
+        animateButton(buttonElement);
+    }
+
+    // Function to show toast notification
+    function showToast(productName) {
+        // Create toast element if it doesn't exist
+        let toast = document.getElementById('add-to-cart-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'add-to-cart-toast';
+            document.body.appendChild(toast);
+        }
+        
+        // Set toast content
+        toast.innerHTML = `
+            <div class="toast-content">
+                <span class="toast-icon">✓</span>
+                <span class="toast-message">${productName} added to cart!</span>
+            </div>
+        `;
+        
+        // Show toast
+        toast.classList.add('show');
+        
+        // Hide toast after 3 seconds
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Function to animate button
+    function animateButton(button) {
+        // Save original text
+        const originalText = button.innerText;
+        
+        // Change button appearance
+        button.innerText = '✓ Added!';
+        button.style.backgroundColor = '#28a745';
+        button.style.transform = 'scale(0.95)';
+        
+        // Reset after 500ms
+        setTimeout(() => {
+            button.innerText = originalText;
+            button.style.backgroundColor = '';
+            button.style.transform = '';
+        }, 500);
+    }
+
+    // Run updateCartCount when page loads to show existing items
+    updateCartCount();
+</script>
+
+<style>
+    /* Toast Notification Styles */
+    #add-to-cart-toast {
+        visibility: hidden;
+        min-width: 280px;
+        background: linear-gradient(135deg, #333 0%, #444 100%);
+        color: white;
+        text-align: center;
+        border-radius: 12px;
+        padding: 16px 24px;
+        position: fixed;
+        z-index: 1000;
+        left: 50%;
+        bottom: 40px;
+        transform: translateX(-50%) translateY(100px);
+        font-family: Arial, sans-serif;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border-left: 4px solid #28a745;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    #add-to-cart-toast.show {
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+
+    .toast-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .toast-icon {
+        background-color: #28a745;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .toast-message {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    /* Button hover effect */
+    .btn-add:hover {
+        background-color: #218838 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+    }
+
+    .btn-add {
+        transition: all 0.3s ease;
+    }
+</style>
+     <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        // Next/previous controls
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        // Thumbnail image controls
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) {
+                slideIndex = 1;
+            }
+            if (n < 1) {
+                slideIndex = slides.length;
+            }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+        }
+
+        // Auto-slide every 5 seconds
+        setInterval(function() {
+            plusSlides(1);
+        }, 5000);
+        
+    </script>
+</body>
+</html>
+
+   
+        
+    
+  
+
+        

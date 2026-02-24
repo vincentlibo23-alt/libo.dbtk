@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - DBTK NI LIBO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --accent-hover: #219150;
+            --bg-gradient-start: #f8f9fa;
+            --bg-gradient-end: #e9ecef;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-color);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navigation --- */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 400;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        main {
+            padding-bottom: 3rem;
+        }
+
+        /* --- About Section Card --- */
+        .about-section {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-section h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .about-section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .about-section h3 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        .about-section p {
+            color: #555;
+            margin: 1rem 0;
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        .about-section p strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* --- Image Styling --- */
+        .about-image {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* --- Key Aspects Grid --- */
+        .aspects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .aspect-card {
+            background: linear-gradient(145deg, #f8f9fa, #ffffff);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .aspect-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .aspect-card h4 {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .aspect-card p {
+            font-size: 0.95rem;
+            text-align: left;
+            margin: 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            border-radius: 30px 30px 0 0;
+        }
+
+        footer a {
+            color: #4cd137;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #7bed9f;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+                border-radius: 0 0 20px 20px;
+                margin-bottom: 2rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .about-section {
+                padding: 2rem 1.5rem;
+                border-radius: 15px;
+            }
+
+            .about-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .about-section h3 {
+                font-size: 1.2rem;
+            }
+
+            .about-section p {
+                font-size: 0.95rem;
+                text-align: left;
+            }
+
+            .aspects-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            footer {
+                padding: 1.5rem;
+                border-radius: 20px 20px 0 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            .about-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .about-section h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DBTK NI LIBO</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="history.html">CATEGORIES</a></li>
+                <li><a href="product.html">PRODUCTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="aboutus.html">ABOUT US</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <main>
+            <section class="about-section">
+                <h2>About Don't Blame the Kids Apparel Co. (DBTK)</h2>
+                
+                <p>Don't Blame the Kids Apparel Co. (DBTK) is a Philippine-based lifestyle and streetwear brand founded in 2012 by brothers Emil and Vince Javier. Built on the motto "Dream Big, Start Small," DBTK aims to inspire the youth through high-quality, story-driven apparel that encourages self-expression, passion, and defying negative stereotypes about the younger generation.</p>
+                
+                <img src="erica.webp" alt="DBTK Brand Image" class="about-image" width="750" height="450">
+                
+                <h3>Key Aspects of DBTK</h3>
+                
+                <div class="aspects-grid">
+                    <div class="aspect-card">
+                        <h4>Brand Philosophy</h4>
+                        <p>Focuses on positivity, goal-orientation, and creating a community that shares a similar, driven mindset.</p>
+                    </div>
+                    
+                    <div class="aspect-card">
+                        <h4>Origin</h4>
+                        <p>Started by the Javier brothers to create a brand that tells stories, with a strong focus on community and, eventually, international recognition.</p>
+                    </div>
+                    
+                    <div class="aspect-card">
+                        <h4>Product Line</h4>
+                        <p>Offers a variety of items including apparel (tees, hoodies), accessories (bags, caps), and, in some cases, footwear.</p>
+                    </div>
+                    
+                    <div class="aspect-card">
+                        <h4>Quality and Design</h4>
+                        <p>Prioritizes careful, thoughtful design, ensuring products are "never half-baked" and are suitable for the local, tropical climate.</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 2rem;">DBTK has established itself as a prominent staple in the local streetwear scene and often collaborates with other brands.</p>
+            </section>
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Our Store. All rights reserved. | <a href="#">Message Me DBTK.LIBO@gmail.com</a></p>
+    </footer>
+    <style>
+        
+    </style>
+</body>
+</html>
